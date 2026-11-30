@@ -107,7 +107,7 @@ Hetten tres ned over den blå knapphetten og sitter fast med presspasning. En f�
 
 - Kortet ligger i en **ramme** på bunnen: innvendig **71,5 × 31,5 mm**, 4,5 mm høy, 1,2 mm vegger (`ramme_l`, `ramme_b`, `ramme_hoyde`, `ramme_vegg`). Rammen har vegger foran, til venstre og til høyre. Bakveggen er kassas egen vegg. Ellers er bunnen flat.
 - **USB-C peker ut gjennom bakveggen.** Kortets korte ende ligger inntil innsiden av bakveggen.
-- **Hull i bakveggen for USB-C:** et avrundet rektangel, **13,0 bredt**, fra **16 til 22 mm over undersiden av kassa** (`usb_hull_z0`, `usb_hull_z1`). Det må være stort nok til at støpselet på kabelen går helt inn.
+- **Hull i bakveggen for USB-C:** et avrundet rektangel, **13,0 bredt**, fra **19 til 25 mm over undersiden av kassa** (`usb_hull_z0`, `usb_hull_z1`). Det må være stort nok til at støpselet på kabelen går helt inn.
 
 ## 4. Oppsett av frontpanelet (lokket)
 
@@ -185,7 +185,7 @@ Alle avstander er målt langs panelet fra frontkanten, til senter av elementet.
 - [ ] Klaringene for hetten fra 3.2 er oppfylt (skjørt–panel ≥ vandring + 1, hylse–mutter ≥ vandring + 0,5, overlapp ≥ 3), og verdiene skrives ut med `echo()`.
 - [ ] Det er ingen kollisjon mellom føringsringer, hetter, knapper, muttere, LED-er (krage Ø 11,6), skruestolper og kontrollerkortet. Kontroller med dummy-komponenter i `samlet()`.
 - [ ] USB-C-hullet ligger midt på kontakten, og kortkanten ligger inntil veggen.
-- [ ] Kortet (70 × 30) ligger fritt for knappehusene, og USB-hullet går fra 16 til 22 mm over undersiden av kassa.
+- [ ] Kortet (70 × 30) ligger fritt for knappehusene, og USB-hullet går fra 19 til 25 mm over undersiden av kassa.
 - [ ] Ingen overheng over 45° i printretningen, så det trengs ingen støtte.
 - [ ] Alle STL-filene er «manifold». OpenSCAD skal ikke gi CGAL-advarsler.
 - [ ] Alle mål merket **(mål selv)** ligger samlet i parameterblokken.
