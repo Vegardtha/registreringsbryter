@@ -103,11 +103,11 @@ Hetten tres ned over den blå knapphetten og sitter fast med presspasning. En f�
 | Mål | Verdi |
 |---|---|
 | Kretskort | **70 × 30**, tykkelse ca. 1,6 **(mål selv)** |
-| USB-C | Sitter oppå kortet (over stiftene). **Toppen av porten ligger 17 mm over undersiden av kassa** (`usb_topp_z`). Porten er ca. 9,0 × 3,2. |
+| USB-C | Sitter oppå kortet (over stiftene). Porten er ca. 9,0 × 3,2. |
 
-- Kortet ligger i en **ramme** på bunnen: innvendig **71 × 31 mm**, 9 mm høy, 1,2 mm vegger (`ramme_l`, `ramme_b`, `ramme_hoyde`, `ramme_vegg`). Rammen har vegger foran, til venstre og til høyre. Bakveggen er kassas egen vegg. Ellers er bunnen flat.
+- Kortet ligger i en **ramme** på bunnen: innvendig **71,5 × 31,5 mm**, 9 mm høy, 1,2 mm vegger (`ramme_l`, `ramme_b`, `ramme_hoyde`, `ramme_vegg`). Rammen har vegger foran, til venstre og til høyre. Bakveggen er kassas egen vegg. Ellers er bunnen flat.
 - **USB-C peker ut gjennom bakveggen.** Kortets korte ende ligger inntil innsiden av bakveggen.
-- **Hull i bakveggen for USB-C:** et avrundet rektangel på **13,0 × 7,5**, sentrert på porten (`usb_z = usb_topp_z - usb_port_h / 2`). Det må være stort nok til at støpselet på kabelen går helt inn.
+- **Hull i bakveggen for USB-C:** et avrundet rektangel, **13,0 bredt**, fra **16 til 22 mm over undersiden av kassa** (`usb_hull_z0`, `usb_hull_z1`). Det må være stort nok til at støpselet på kabelen går helt inn.
 
 ## 4. Oppsett av frontpanelet (lokket)
 
@@ -185,7 +185,7 @@ Alle avstander er målt langs panelet fra frontkanten, til senter av elementet.
 - [ ] Klaringene for hetten fra 3.2 er oppfylt (skjørt–panel ≥ vandring + 1, hylse–mutter ≥ vandring + 0,5, overlapp ≥ 3), og verdiene skrives ut med `echo()`.
 - [ ] Det er ingen kollisjon mellom føringsringer, hetter, knapper, muttere, LED-er (krage Ø 11,6), skruestolper og kontrollerkortet. Kontroller med dummy-komponenter i `samlet()`.
 - [ ] USB-C-hullet ligger midt på kontakten, og kortkanten ligger inntil veggen.
-- [ ] Kortet (70 × 30) ligger fritt for knappehusene, og toppen av USB-porten er 17 mm over undersiden av kassa.
+- [ ] Kortet (70 × 30) ligger fritt for knappehusene, og USB-hullet går fra 16 til 22 mm over undersiden av kassa.
 - [ ] Ingen overheng over 45° i printretningen, så det trengs ingen støtte.
 - [ ] Alle STL-filene er «manifold». OpenSCAD skal ikke gi CGAL-advarsler.
 - [ ] Alle mål merket **(mål selv)** ligger samlet i parameterblokken.

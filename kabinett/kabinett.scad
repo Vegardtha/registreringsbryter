@@ -85,11 +85,11 @@ esp_b          = 30;   // bredde
 esp_pcb        = 1.6;  // tykkelse på kortet (mål selv)
 esp_x          = 70;   // senter av kortet i bredden
 usb_hull_b     = 13.0;
-usb_hull_h     = 7.5;
-usb_topp_z     = 17;   // toppen av USB-porten, målt fra undersiden av kassa
+usb_hull_z0    = 16;   // underkant av USB-hullet, målt fra undersiden av kassa
+usb_hull_z1    = 22;   // overkant av USB-hullet
 usb_port_h     = 3.2;  // høyde på selve USB-C-porten (mål selv)
-ramme_l        = 71;   // innvendig lengde på kortrammen
-ramme_b        = 31;   // innvendig bredde på kortrammen
+ramme_l        = 71.5; // innvendig lengde på kortrammen
+ramme_b        = 31.5; // innvendig bredde på kortrammen
 ramme_hoyde    = 9;    // høyde på rammen over bunnplaten
 ramme_vegg     = 1.2;
 
@@ -109,7 +109,9 @@ knapp_x      = [for (i = [0:3]) bredde / 2 + (i - 1.5) * knapp_avstand];
 stolper      = [[vegg + 3, vegg + 3], [bredde - vegg - 3, vegg + 3],
                 [vegg + 3, dybde - vegg - 3], [bredde - vegg - 3, dybde - vegg - 3]];
 fotter       = [[8, 8], [bredde - 8, 8], [8, dybde - 8], [bredde - 8, dybde - 8]];
-usb_z        = usb_topp_z - usb_port_h / 2;      // senter av USB-hullet
+usb_hull_h   = usb_hull_z1 - usb_hull_z0;
+usb_z        = (usb_hull_z0 + usb_hull_z1) / 2;  // senter av USB-hullet
+usb_topp_z   = usb_z + usb_port_h / 2;           // porten sentrert i hullet (kun for visning)
 
 hette_topp_under = blaa_hette_hoyde;             // hetten hviler på den blå hetten
 hette_toppflate  = hette_topp_under + hette_topp;
