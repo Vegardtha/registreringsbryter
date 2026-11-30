@@ -105,7 +105,7 @@ Hetten tres ned over den blå knapphetten og sitter fast med presspasning. En f�
 | Kretskort | **70 × 30**, tykkelse ca. 1,6 **(mål selv)** |
 | USB-C | Sitter oppå kortet (over stiftene). Porten er ca. 9,0 × 3,2. |
 
-- Kortet ligger i en **ramme** på bunnen: innvendig **71,5 × 31,5 mm**, 9 mm høy, 1,2 mm vegger (`ramme_l`, `ramme_b`, `ramme_hoyde`, `ramme_vegg`). Rammen har vegger foran, til venstre og til høyre. Bakveggen er kassas egen vegg. Ellers er bunnen flat.
+- Kortet ligger i en **ramme** på bunnen: innvendig **71,5 × 31,5 mm**, 4,5 mm høy, 1,2 mm vegger (`ramme_l`, `ramme_b`, `ramme_hoyde`, `ramme_vegg`). Rammen har vegger foran, til venstre og til høyre. Bakveggen er kassas egen vegg. Ellers er bunnen flat.
 - **USB-C peker ut gjennom bakveggen.** Kortets korte ende ligger inntil innsiden av bakveggen.
 - **Hull i bakveggen for USB-C:** et avrundet rektangel, **13,0 bredt**, fra **16 til 22 mm over undersiden av kassa** (`usb_hull_z0`, `usb_hull_z1`). Det må være stort nok til at støpselet på kabelen går helt inn.
 

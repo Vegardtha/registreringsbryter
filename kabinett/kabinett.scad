@@ -90,7 +90,7 @@ usb_hull_z1    = 22;   // overkant av USB-hullet
 usb_port_h     = 3.2;  // høyde på selve USB-C-porten (mål selv)
 ramme_l        = 71.5; // innvendig lengde på kortrammen
 ramme_b        = 31.5; // innvendig bredde på kortrammen
-ramme_hoyde    = 9;    // høyde på rammen over bunnplaten
+ramme_hoyde    = 4.5;  // høyde på rammen over bunnplaten
 ramme_vegg     = 1.2;
 
 /* [Hidden] */
