@@ -55,18 +55,18 @@ foring_hoyde   = 6.5;
 foring_vegg    = 1.6;
 foring_klaring = 0.3;
 
-/* [LED 10 mm – MÅL SELV] */
-led_kropp         = 10.0; // diameter på LED-kroppen
-led_hull          = 9.9;  // testet: 9,9 passer best
+/* [LED 5 mm – MÅL SELV] */
+led_kropp         = 5.0;  // diameter på LED-kroppen
+led_hull          = 5.2;  // startverdi. Velg etter print av led_test
 led_ribbe_d       = 0;    // ribber i hullet (avstand mellom tuppene). 0 = vanlig rundt hull
 led_ribber        = 6;
-led_krage         = 11.0; // kragen på det bredeste (mål selv)
-led_krage_flat    = 10.0; // kragen målt mellom de to flate sidene (mål selv). Sett lik led_krage hvis kragen er helt rund
+led_krage         = 5.9;  // kragen på det bredeste (typisk 5,8–6,0, mål selv)
+led_krage_flat    = 5.4;  // kragen målt mellom de to flate sidene (mål selv). Sett lik led_krage hvis kragen er helt rund
 led_flat_retning  = 0;    // 0 = flate sider mot venstre og høyre, 90 = mot front og bak
 led_krage_klaring = 0.4;
 led_krage_dybde   = 1.0;  // forsenkning på undersiden som kragen ligger i
-led_krage_tykk    = 1.5;  // (mål selv)
-led_hoyde         = 13.8; // fra underkant krage til topp kuppel (mål selv)
+led_krage_tykk    = 1.0;  // (typisk 1,0, mål selv)
+led_hoyde         = 8.6;  // fra underkant krage til topp kuppel (typisk 8,6, mål selv)
 
 /* [Panel-oppsett (mål langs panelet fra frontkanten)] */
 knapp_avstand    = 32;
@@ -79,19 +79,15 @@ etikett_dybde    = 0.4;
 nummer_dybde     = 0.6;
 nummer_storrelse = 4;
 
-/* [ESP32-C3 SuperMini] */
-esp_l          = 22.5;
-esp_b          = 18.0;
-esp_pcb        = 1.2;  // (mål selv)
-esp_avstand    = 1.5;  // luft under kortet (for loddepunkter)
+/* [Kontrollerkort (70 × 30 mm)] */
+esp_l          = 70;   // lengde (front–bak, USB-enden mot bakveggen)
+esp_b          = 30;   // bredde
+esp_pcb        = 1.6;  // tykkelse på kortet (mål selv)
 esp_x          = 70;   // senter av kortet i bredden
 usb_hull_b     = 13.0;
 usb_hull_h     = 7.5;
-usb_over_pcb   = 1.6;  // senter av USB-C over kortets overside
-
-/* [Valg] */
-med_stripboard = true;
-med_vektlomme  = true;
+usb_topp_z     = 17;   // toppen av USB-porten, målt fra undersiden av kassa
+usb_port_h     = 3.2;  // høyde på selve USB-C-porten (mål selv)
 
 /* [Hidden] */
 $fn = 64;
@@ -109,29 +105,19 @@ knapp_x      = [for (i = [0:3]) bredde / 2 + (i - 1.5) * knapp_avstand];
 stolper      = [[vegg + 3, vegg + 3], [bredde - vegg - 3, vegg + 3],
                 [vegg + 3, dybde - vegg - 3], [bredde - vegg - 3, dybde - vegg - 3]];
 fotter       = [[8, 8], [bredde - 8, 8], [8, dybde - 8], [bredde - 8, dybde - 8]];
-esp_y0       = dybde - vegg - esp_l;             // fremkant av kortet
-usb_z        = bunn_tykkelse + esp_avstand + esp_pcb + usb_over_pcb;
+usb_z        = usb_topp_z - usb_port_h / 2;      // senter av USB-hullet
 
 hette_topp_under = blaa_hette_hoyde;             // hetten hviler på den blå hetten
 hette_toppflate  = hette_topp_under + hette_topp;
 skjort_bunn      = vandring + 1;
 hylse_indre      = blaa_hette_d + hylse_tillegg;   // 5,9 + 0,3 = 6,2 mm (testet)
 
-vektlomme_pos = [bredde / 2 - 20, vegg + 3];     // 40 × 30, foran på midten
-vektlomme_mal = [40, 30, 6];
-stripboard_pos = [esp_x + esp_b / 2 + 10, dybde - vegg - 28];  // 35 × 25
-
 // -----------------------------------------------------------------------------
 // Kontroller (skrives i konsollen; stopper rendring hvis noe er feil)
 // -----------------------------------------------------------------------------
 function under_lokk_z(u) = hoyde_front + u * sin(vinkel) - lokk_tykkelse * cos(vinkel);
-function over_vektlomme(x, y) = med_vektlomme
-    && x > vektlomme_pos[0] - knapp_hus_d / 2 && x < vektlomme_pos[0] + vektlomme_mal[0] + knapp_hus_d / 2
-    && y > vektlomme_pos[1] - knapp_hus_d / 2 && y < vektlomme_pos[1] + vektlomme_mal[1] + knapp_hus_d / 2;
 
-knapp_y        = knapp_pos * cos(vinkel);
-fri_hoyde      = [for (x = knapp_x) under_lokk_z(knapp_pos)
-                    - (over_vektlomme(x, knapp_y) ? bunn_tykkelse + vektlomme_mal[2] : bunn_tykkelse)];
+fri_hoyde      = [for (x = knapp_x) under_lokk_z(knapp_pos) - bunn_tykkelse];
 min_fri_hoyde  = min(fri_hoyde);
 skjort_klaring = skjort_bunn;
 hylse_klaring  = hette_topp_under - hylse_dybde - mutter_topp;
@@ -187,37 +173,6 @@ module paa_lokk() { translate([0, 0, hoyde_front]) rotate([vinkel, 0, 0]) childr
 // -----------------------------------------------------------------------------
 // Kassa
 // -----------------------------------------------------------------------------
-module esp_holder() {
-    h = esp_avstand + esp_pcb + 1.5;
-    y_start = esp_y0 - 0.3;
-    lengde = dybde - vegg - y_start + eps;
-    // sideskinner
-    translate([esp_x - esp_b / 2 - 0.3 - 2, y_start, bunn_tykkelse - eps]) cube([2, lengde, h]);
-    translate([esp_x + esp_b / 2 + 0.3, y_start, bunn_tykkelse - eps]) cube([2, lengde, h]);
-    // endestopp foran
-    translate([esp_x - esp_b / 2 - 0.3 - 2, y_start - 2, bunn_tykkelse - eps]) cube([esp_b + 0.6 + 4, 2, h]);
-    // tverrlister kortet hviler på (foran og bak)
-    for (y = [esp_y0, dybde - vegg - 1.2])
-        translate([esp_x - esp_b / 2, y, bunn_tykkelse - eps]) cube([esp_b, 1.2, esp_avstand + eps]);
-}
-
-module stripboard_tapper() {
-    for (p = [[3, 3], [35 - 3, 25 - 3]])
-        translate([stripboard_pos[0] + p[0], stripboard_pos[1] + p[1], bunn_tykkelse - eps])
-            difference() {
-                cylinder(d = 5, h = 4 + eps);
-                cylinder(d = 1.8, h = 10);
-            }
-}
-
-module vektlomme() {
-    translate([vektlomme_pos[0], vektlomme_pos[1], bunn_tykkelse - eps])
-        difference() {
-            cube([vektlomme_mal[0], vektlomme_mal[1], vektlomme_mal[2] + eps]);
-            translate([1.6, 1.6, -1]) cube([vektlomme_mal[0] - 3.2, vektlomme_mal[1] - 3.2, vektlomme_mal[2] + 2]);
-        }
-}
-
 module usb_hull() {
     translate([esp_x, dybde - vegg - 1, usb_z]) rotate([-90, 0, 0])
         linear_extrude(vegg + 2) avrundet_sentrert(usb_hull_b, usb_hull_h, 2);
@@ -232,9 +187,6 @@ module kasse() {
                     translate([0, 0, bunn_tykkelse]) linear_extrude(hoyde_bak + 2) innside();
                 }
                 for (p = stolper) translate([p[0], p[1], 0]) cylinder(d = stolpe_d, h = hoyde_bak);
-                esp_holder();
-                if (med_stripboard) stripboard_tapper();
-                if (med_vektlomme) vektlomme();
             }
             under_plan(hoyde_front - lokk_v);
         }
@@ -367,19 +319,22 @@ module hette_test() {
     }
 }
 
-// Fire varianter: [hull, ribbetupper, etikett]. Velg den som sitter best og sett
+// Varianter: [hull, ribbetupper, etikett]. Velg den som sitter best og sett
 // led_hull / led_ribbe_d til de verdiene. Kragen ligger i forsenkningen på undersiden.
-led_test_varianter = [[9.8, 0, "9.8"], [9.9, 0, "9.9"], [10.0, 0, "10.0"]];
+led_test_varianter = [[5.0, 0, "5.0"], [5.1, 0, "5.1"], [5.2, 0, "5.2"],
+                      [5.3, 0, "5.3"], [5.4, 0, "5.4"], [5.5, 0, "5.5"]];
+led_test_pitch = 12;
 
 module led_test() {
     n = len(led_test_varianter);
     difference() {
-        cube([6 + n * 16, 22, lokk_tykkelse]);
+        cube([n * led_test_pitch, 16, lokk_tykkelse]);
         for (i = [0:n - 1]) {
             v = led_test_varianter[i];
-            translate([11 + i * 16, 12, -1]) led_hull_form(v[0], v[1], lokk_tykkelse + 2);
-            translate([11 + i * 16, 12, -eps]) linear_extrude(led_krage_dybde + eps) krage_form();
-            translate([11 + i * 16, 1.0, lokk_tykkelse - 0.5])
+            x = led_test_pitch / 2 + i * led_test_pitch;
+            translate([x, 9, -1]) led_hull_form(v[0], v[1], lokk_tykkelse + 2);
+            translate([x, 9, -eps]) linear_extrude(led_krage_dybde + eps) krage_form();
+            translate([x, 1.0, lokk_tykkelse - 0.5])
                 linear_extrude(1) text(v[2], size = 2.6, halign = "center", font = "Liberation Sans:style=Bold");
         }
     }
@@ -393,8 +348,8 @@ module dummy_led(farge) {
     z0 = -lokk_tykkelse + led_krage_dybde - led_krage_tykk;
     color(farge, 0.7) {
         translate([0, 0, z0]) cylinder(d = led_krage, h = led_krage_tykk);
-        translate([0, 0, z0]) cylinder(d = 10, h = led_hoyde - 5);
-        translate([0, 0, z0 + led_hoyde - 5]) sphere(d = 10);
+        translate([0, 0, z0]) cylinder(d = led_kropp, h = led_hoyde - led_kropp / 2);
+        translate([0, 0, z0 + led_hoyde - led_kropp / 2]) sphere(d = led_kropp);
     }
     color("silver") for (s = [-1, 1]) translate([s * 1.27 - 0.25, -0.25, z0 - 20]) cube([0.5, 0.5, 20]);
 }
@@ -415,9 +370,9 @@ module samlet() {
         }
         translate([knapp_x[i], led_pos, 0]) dummy_led(farger[i]);
     }
-    // ESP32-C3 SuperMini
-    color("darkgreen") translate([esp_x - esp_b / 2, esp_y0, bunn_tykkelse + esp_avstand]) cube([esp_b, esp_l, esp_pcb]);
-    color("silver") translate([esp_x - 4.5, dybde - vegg - 7.5 + 1, bunn_tykkelse + esp_avstand + esp_pcb]) cube([9, 7.5, 3.2]);
+    // Kontrollerkort 70 × 30 med USB-C-port bakerst, toppen av porten på usb_topp_z
+    color("darkgreen") translate([esp_x - esp_b / 2, dybde - vegg - esp_l, usb_topp_z - usb_port_h - esp_pcb]) cube([esp_b, esp_l, esp_pcb]);
+    color("silver") translate([esp_x - 4.5, dybde - vegg - 7.5 + 1, usb_topp_z - usb_port_h]) cube([9, 7.5, usb_port_h]);
 }
 
 module print_plate() {

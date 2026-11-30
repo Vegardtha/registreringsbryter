@@ -85,36 +85,29 @@ Hetten tres ned over den blå knapphetten og sitter fast med presspasning. En f�
 - Hetten printes med toppen ned. Hylsa og skjørtet står da rett opp, og det trengs ingen støtte. Ytterkanten på toppen får en fas på 0,6 mm.
 - Lag en **testbit** (`del = "hette_test"`): en flat plate på 40 × 40 × 2,4 mm med én føringsring og ett knappehull. Da kan brukeren sjekke passform, vandring og klikk med én hette før hele lokket printes.
 
-### 3.3 LED 10 mm ×4
+### 3.3 LED 5 mm ×4
 | Mål | Verdi |
 |---|---|
-| Kropp | Ø 10,0 |
-| Krage | **Ø 11,0** (bredeste punkt), ca. 1,5 mm tykk **(mål selv)** |
-| Hull | **Ø 9,9** (testet: passer best). Ribber kan skrus på med `led_ribbe_d`. |
-| Høyde | ca. 13,8 mm fra underkant krage til toppen av kuppelen **(mål selv)** |
+| Kropp | Ø 5,0 |
+| Krage | **Ø 5,9** (bredeste punkt), ca. 1,0 mm tykk **(mål selv)** |
+| Hull | **Ø 5,2** (startverdi, må testes med `led_test`). Ribber kan skrus på med `led_ribbe_d`. |
+| Høyde | ca. 8,6 mm fra underkant krage til toppen av kuppelen **(mål selv)** |
 
-- LED-en trykkes inn fra innsiden. Kroppen stikker opp gjennom panelet, og kragen på Ø 11 stopper mot innsiden. Over panelet stikker LED-en ca. 11 mm opp. Under panelet er det bare beina.
-- Lag en **Ø 11,6 × 1,0 mm forsenkning på innsiden** rundt LED-hullet, slik at kragen ligger plant og LED-en stikker litt lenger ut.
-- **Kragen har to motstående flate sider** og er rund ellers. Den er Ø 11,0 på det bredeste og 10,0 mellom de flate sidene. Forsenkningen har samme form (`led_krage_flat`), så kragen ligger plant og LED-en ikke kan vris. De flate sidene peker mot venstre og høyre (`led_flat_retning = 0`).
-- Parametre: `led_hull = 9.9`, `led_ribbe_d = 0`, `led_ribber = 6`, `led_krage = 11.0`, `led_krage_flat = 10.0`, `led_krage_klaring = 0.4`. Sett `led_ribbe_d` til f.eks. 9,8 og `led_hull` til 10,4 for et hull med ribber.
-- **Testbit** (`del = "led_test"`): en plate med tre runde hull på 9,8, 9,9 og 10,0 mm, alle med forsenkning for kragen på undersiden. Tidligere tester viste at 9,9 passer best.
+- LED-en trykkes inn fra innsiden. Kroppen stikker opp gjennom panelet, og kragen stopper mot innsiden. Under panelet er det bare beina.
+- Lag en **forsenkning på innsiden** (kragen + `led_krage_klaring`, 1,0 mm dyp) rundt LED-hullet, slik at kragen ligger plant.
+- **Kragen har to motstående flate sider** og er rund ellers. Forsenkningen har samme form (`led_krage_flat`), så LED-en ikke kan vris. De flate sidene peker mot venstre og høyre (`led_flat_retning = 0`).
+- Parametre: `led_hull = 5.2`, `led_ribbe_d = 0`, `led_ribber = 6`, `led_krage = 5.9`, `led_krage_flat = 5.4`, `led_krage_klaring = 0.4`.
+- **Testbit** (`del = "led_test"`): en plate med seks runde hull på 5,0 til 5,5 mm (steg på 0,1), alle med forsenkning for kragen på undersiden. Sett `led_hull` til den som passer best.
 
-### 3.4 ESP32-C3 SuperMini ×1
+### 3.4 Kontrollerkort ×1
 | Mål | Verdi |
 |---|---|
-| Kretskort | **22,5 × 18,0**, tykkelse 1,0–1,6 **(mål selv)** |
-| Komponenter | Bare på oversiden, maks ca. 3,5 mm høye |
-| USB-C | Midt på den ene kortsiden, på oversiden. Kontakten er ca. 9,0 × 3,2 og stikker ca. 1 mm utenfor kortkanten. |
-| Antenne | Ved kortsiden motsatt USB-C. **Ikke legg den nær metall** (knappehus). |
-| Stiftlister | Loddes **ikke** på. Ledningene loddes rett i hullene. |
+| Kretskort | **70 × 30**, tykkelse ca. 1,6 **(mål selv)** |
+| USB-C | Sitter oppå kortet (over stiftene). **Toppen av porten ligger 17 mm over undersiden av kassa** (`usb_topp_z`). Porten er ca. 9,0 × 3,2. |
 
-- Kortet ligger flatt på bunnen i en **holder**: to skinner langs langsidene med spor til kortkanten (klaring 0,3), en endestopp foran og en avstand på 1 mm fra bunnen.
-- **USB-C peker ut gjennom bakveggen.** Kortkanten ligger helt inntil innsiden av bakveggen.
-- **Hull i bakveggen for USB-C:** et avrundet rektangel på **13,0 × 7,5**, sentrert på kontakten. Det må være stort nok til at støpselet på kabelen går helt inn. Senter av hullet ligger i høyde med kontakten (bunn + avstand + kortets tykkelse + 1,6).
-- Plasser holderen så **antennen er minst 10 mm unna knappenes metallhus**. Sett den gjerne bak til venstre eller høyre, utenfor knapperaden.
-
-### 3.5 Stripboard (valgfritt)
-- Et flatt område på ca. **35 × 25** på bunnen ved siden av ESP-en, med to tapper (Ø 5 × 4 mm høye, hull Ø 1,8 for M2-skruer) eller et enkelt spor. Bruk parameteren `med_stripboard = true`.
+- Kortet har **ingen holder**. Bunnen av kassa er flat, uten skinner, tapper eller lommer.
+- **USB-C peker ut gjennom bakveggen.** Kortets korte ende ligger inntil innsiden av bakveggen.
+- **Hull i bakveggen for USB-C:** et avrundet rektangel på **13,0 × 7,5**, sentrert på porten (`usb_z = usb_topp_z - usb_port_h / 2`). Det må være stort nok til at støpselet på kabelen går helt inn.
 
 ## 4. Oppsett av frontpanelet (lokket)
 
@@ -153,7 +146,6 @@ Alle avstander er målt langs panelet fra frontkanten, til senter av elementet.
 - 4 **hjørnestolper**, Ø 7, med skruehull. Toppen følger skråningen, så lokket hviler på alle fire.
 - **USB-C-hull** i bakveggen (se 3.4).
 - **4 forsenkninger for gummiføtter** under bunnen: Ø 10,5 × 1,0, 8 mm fra hjørnene.
-- Valgfritt **vektlomme** i bunnen: 40 × 30 × 6 mm, til skiver eller mynter som gjør boksen tyngre. Parameter `med_vektlomme = true`.
 - Ingen ventilasjon er nødvendig.
 
 ## 6. Leveranser
@@ -191,9 +183,9 @@ Alle avstander er målt langs panelet fra frontkanten, til senter av elementet.
 - [ ] Det er **≥ 22 mm** fri høyde under hver knapp, også den fremste.
 - [ ] Lokket er **≤ 3,0 mm** tykt der knappene sitter.
 - [ ] Klaringene for hetten fra 3.2 er oppfylt (skjørt–panel ≥ vandring + 1, hylse–mutter ≥ vandring + 0,5, overlapp ≥ 3), og verdiene skrives ut med `echo()`.
-- [ ] Det er ingen kollisjon mellom føringsringer, hetter, knapper, muttere, LED-er (krage Ø 11,6), skruestolper og ESP-holderen. Kontroller med dummy-komponenter i `samlet()`.
+- [ ] Det er ingen kollisjon mellom føringsringer, hetter, knapper, muttere, LED-er (krage Ø 11,6), skruestolper og kontrollerkortet. Kontroller med dummy-komponenter i `samlet()`.
 - [ ] USB-C-hullet ligger midt på kontakten, og kortkanten ligger inntil veggen.
-- [ ] Antennen på ESP-en er ≥ 10 mm fra knappehusene.
+- [ ] Kortet (70 × 30) ligger fritt for knappehusene, og toppen av USB-porten er 17 mm over undersiden av kassa.
 - [ ] Ingen overheng over 45° i printretningen, så det trengs ingen støtte.
 - [ ] Alle STL-filene er «manifold». OpenSCAD skal ikke gi CGAL-advarsler.
 - [ ] Alle mål merket **(mål selv)** ligger samlet i parameterblokken.
