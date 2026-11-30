@@ -90,13 +90,13 @@ Hetten tres ned over den blå knapphetten og sitter fast med presspasning. En f�
 |---|---|
 | Kropp | Ø 5,0 |
 | Krage | **Ø 5,9** (bredeste punkt), ca. 1,0 mm tykk **(mål selv)** |
-| Hull | **Ø 5,2** (startverdi, må testes med `led_test`). Ribber kan skrus på med `led_ribbe_d`. |
+| Hull | **Ø 5,3** (testet: passer perfekt). Ribber kan skrus på med `led_ribbe_d`. |
 | Høyde | ca. 8,6 mm fra underkant krage til toppen av kuppelen **(mål selv)** |
 
 - LED-en trykkes inn fra innsiden. Kroppen stikker opp gjennom panelet, og kragen stopper mot innsiden. Under panelet er det bare beina.
 - Lag en **forsenkning på innsiden** (kragen + `led_krage_klaring`, 1,0 mm dyp) rundt LED-hullet, slik at kragen ligger plant.
 - **Kragen har to motstående flate sider** og er rund ellers. Forsenkningen har samme form (`led_krage_flat`), så LED-en ikke kan vris. De flate sidene peker mot venstre og høyre (`led_flat_retning = 0`).
-- Parametre: `led_hull = 5.2`, `led_ribbe_d = 0`, `led_ribber = 6`, `led_krage = 5.9`, `led_krage_flat = 5.4`, `led_krage_klaring = 0.4`.
+- Parametre: `led_hull = 5.3`, `led_ribbe_d = 0`, `led_ribber = 6`, `led_krage = 5.9`, `led_krage_flat = 5.4`, `led_krage_klaring = 0.4`.
 - **Testbit** (`del = "led_test"`): en plate med seks runde hull på 5,0 til 5,5 mm (steg på 0,1), alle med forsenkning for kragen på undersiden. Sett `led_hull` til den som passer best.
 
 ### 3.4 Kontrollerkort ×1
@@ -105,7 +105,7 @@ Hetten tres ned over den blå knapphetten og sitter fast med presspasning. En f�
 | Kretskort | **70 × 30**, tykkelse ca. 1,6 **(mål selv)** |
 | USB-C | Sitter oppå kortet (over stiftene). **Toppen av porten ligger 17 mm over undersiden av kassa** (`usb_topp_z`). Porten er ca. 9,0 × 3,2. |
 
-- Kortet har **ingen holder**. Bunnen av kassa er flat, uten skinner, tapper eller lommer.
+- Kortet ligger i en **ramme** på bunnen: innvendig **71 × 31 mm**, 9 mm høy, 1,2 mm vegger (`ramme_l`, `ramme_b`, `ramme_hoyde`, `ramme_vegg`). Rammen har vegger foran, til venstre og til høyre. Bakveggen er kassas egen vegg. Ellers er bunnen flat.
 - **USB-C peker ut gjennom bakveggen.** Kortets korte ende ligger inntil innsiden av bakveggen.
 - **Hull i bakveggen for USB-C:** et avrundet rektangel på **13,0 × 7,5**, sentrert på porten (`usb_z = usb_topp_z - usb_port_h / 2`). Det må være stort nok til at støpselet på kabelen går helt inn.
 

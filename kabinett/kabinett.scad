@@ -57,7 +57,7 @@ foring_klaring = 0.3;
 
 /* [LED 5 mm – MÅL SELV] */
 led_kropp         = 5.0;  // diameter på LED-kroppen
-led_hull          = 5.2;  // startverdi. Velg etter print av led_test
+led_hull          = 5.3;  // testet: 5,3 passer perfekt
 led_ribbe_d       = 0;    // ribber i hullet (avstand mellom tuppene). 0 = vanlig rundt hull
 led_ribber        = 6;
 led_krage         = 5.9;  // kragen på det bredeste (typisk 5,8–6,0, mål selv)
@@ -88,6 +88,10 @@ usb_hull_b     = 13.0;
 usb_hull_h     = 7.5;
 usb_topp_z     = 17;   // toppen av USB-porten, målt fra undersiden av kassa
 usb_port_h     = 3.2;  // høyde på selve USB-C-porten (mål selv)
+ramme_l        = 71;   // innvendig lengde på kortrammen
+ramme_b        = 31;   // innvendig bredde på kortrammen
+ramme_hoyde    = 9;    // høyde på rammen over bunnplaten
+ramme_vegg     = 1.2;
 
 /* [Hidden] */
 $fn = 64;
@@ -173,6 +177,16 @@ module paa_lokk() { translate([0, 0, hoyde_front]) rotate([vinkel, 0, 0]) childr
 // -----------------------------------------------------------------------------
 // Kassa
 // -----------------------------------------------------------------------------
+// Ramme for kortet: tre vegger (foran, venstre, høyre). Bakveggen er kassas egen vegg.
+module kort_ramme() {
+    y1 = dybde - vegg;
+    translate([esp_x - ramme_b / 2 - ramme_vegg, y1 - ramme_l - ramme_vegg, bunn_tykkelse - eps])
+        difference() {
+            cube([ramme_b + 2 * ramme_vegg, ramme_l + ramme_vegg + eps, ramme_hoyde + eps]);
+            translate([ramme_vegg, ramme_vegg, -1]) cube([ramme_b, ramme_l + 1, ramme_hoyde + 2]);
+        }
+}
+
 module usb_hull() {
     translate([esp_x, dybde - vegg - 1, usb_z]) rotate([-90, 0, 0])
         linear_extrude(vegg + 2) avrundet_sentrert(usb_hull_b, usb_hull_h, 2);
@@ -187,6 +201,7 @@ module kasse() {
                     translate([0, 0, bunn_tykkelse]) linear_extrude(hoyde_bak + 2) innside();
                 }
                 for (p = stolper) translate([p[0], p[1], 0]) cylinder(d = stolpe_d, h = hoyde_bak);
+                kort_ramme();
             }
             under_plan(hoyde_front - lokk_v);
         }
