@@ -16,3 +16,11 @@
 {"tid":"2026-12-01T12:37:15Z","knapp":3,"hendelse":"stopp","kilde":"knapp"}
 {"tid":"2026-12-01T12:37:16Z","knapp":4,"hendelse":"start","kilde":"knapp"}
 {"tid":"2026-12-01T12:37:16Z","knapp":4,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T12:50:26Z","knapp":1,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T12:50:27Z","knapp":1,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T12:50:28Z","knapp":2,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T12:50:28Z","knapp":2,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T12:50:29Z","knapp":3,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T12:50:29Z","knapp":3,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T12:50:30Z","knapp":4,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T12:50:30Z","knapp":4,"hendelse":"stopp","kilde":"knapp"}
