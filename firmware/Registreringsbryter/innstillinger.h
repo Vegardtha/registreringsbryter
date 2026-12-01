@@ -6,10 +6,12 @@
 constexpr const char* FIRMWARE_VERSJON = "1.0.0";
 
 // --- Pinner (ESP32-C3 SuperMini) -------------------------------------------
-// Unngå GPIO 2, 8 og 9 (strapping-pinner) til knapper og LED-er.
+// Knapp 1 = blå, 2 = rød, 3 = gul, 4 = grønn (fra venstre, samme rekkefølge som på nettsiden)
+// Unngå GPIO 8 og 9. GPIO 2 er en strapping-pinne, men fungerer til knapp så lenge
+// den ikke holdes inne når kortet starter.
 constexpr uint8_t ANTALL_KNAPPER = 4;
-constexpr uint8_t KNAPP_PINNER[ANTALL_KNAPPER] = {0, 1, 3, 4};   // knapp -> GND
-constexpr uint8_t LED_PINNER[ANTALL_KNAPPER]   = {5, 6, 7, 10};  // GPIO -> 220Ω -> LED -> GND
+constexpr uint8_t KNAPP_PINNER[ANTALL_KNAPPER] = {0, 4, 3, 2};   // knapp -> GND
+constexpr uint8_t LED_PINNER[ANTALL_KNAPPER]   = {21, 7, 10, 5}; // GPIO -> 220Ω -> LED -> GND
 constexpr uint8_t STATUS_LED_PIN = 8;   // innebygd blå LED på kortet (aktiv lav)
 constexpr uint8_t BOOT_KNAPP_PIN = 9;   // BOOT-knappen på kortet
 

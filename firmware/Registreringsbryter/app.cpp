@@ -270,6 +270,30 @@ void lesKnapper() {
   }
 }
 
+#ifdef KNAPPETEST
+// Logger alle ledige GPIO-er, så man ser hvilken pinne hver knapp faktisk sitter på.
+static const uint8_t TEST_PINNER[] = {0, 1, 2, 3, 4, 6, 9, 20};
+void loggPinner() {
+  static int8_t forrige[sizeof(TEST_PINNER)];
+  static bool startet = false;
+  for (uint8_t k = 0; k < sizeof(TEST_PINNER); k++) {
+    int8_t v = digitalRead(TEST_PINNER[k]);
+    if (!startet) {
+      forrige[k] = v;
+      continue;
+    }
+    if (v != forrige[k]) {
+      forrige[k] = v;
+      int8_t knapp = -1;
+      for (uint8_t i = 0; i < ANTALL_KNAPPER; i++)
+        if (KNAPP_PINNER[i] == TEST_PINNER[k]) knapp = i + 1;
+      Serial.printf("[test] GPIO %u %s (knapp %d)\n", TEST_PINNER[k], v == LOW ? "NEDE" : "oppe", knapp);
+    }
+  }
+  startet = true;
+}
+#endif
+
 // Trykk som skjedde før klokka var synket får riktig tidspunkt i ettertid.
 void tomVentende() {
   if (ventende.empty() || !tidGyldig()) return;
@@ -412,10 +436,19 @@ void passPaaWifi() {
   }
 }
 
+// Blå + rød (knapp 1 og 2) holdt inne fra oppstart virker som BOOT-knappen,
+// så den kan brukes når kortet er bygget inn. Gjelder til knappene slippes.
+static bool komboFraStart = false;
+
+bool komboNede() {
+  return digitalRead(KNAPP_PINNER[0]) == LOW && digitalRead(KNAPP_PINNER[1]) == LOW;
+}
+
 // Hold BOOT-knappen på kortet: 3 s = oppsettmodus, 10 s = slett alt.
 void sjekkBootKnapp() {
   static uint32_t nedeFra = 0;
-  bool nede = digitalRead(BOOT_KNAPP_PIN) == LOW;
+  if (komboFraStart && !komboNede()) komboFraStart = false;
+  bool nede = digitalRead(BOOT_KNAPP_PIN) == LOW || komboFraStart;
   if (nede) {
     if (!nedeFra) nedeFra = millis();
     bootHoldMs = millis() - nedeFra;
@@ -676,6 +709,9 @@ void setup() {
   pinMode(STATUS_LED_PIN, OUTPUT);
   digitalWrite(STATUS_LED_PIN, HIGH);
   pinMode(BOOT_KNAPP_PIN, INPUT_PULLUP);
+#ifdef KNAPPETEST
+  for (uint8_t p : TEST_PINNER) pinMode(p, INPUT_PULLUP);
+#endif
 
   // LED-test ved oppstart
   for (uint8_t i = 0; i < ANTALL_KNAPPER; i++) {
@@ -700,7 +736,12 @@ void setup() {
     raa[i] = stabil[i] = digitalRead(KNAPP_PINNER[i]) == LOW;
     endretMs[i] = millis();
   }
+  komboFraStart = komboNede();
+  if (komboFraStart) Serial.println("[oppsett] Rød + blå holdt ved oppstart: virker som BOOT-knappen");
 
+#ifdef KNAPPETEST
+  Serial.println("[test] Knappetest: WiFi og oppsettmodus er av");
+#else
   // Mange SuperMini-kort har svak antenne og kobler ikke til med full effekt.
   WiFi.onEvent([](WiFiEvent_t, WiFiEventInfo_t) { WiFi.setTxPower(WIFI_POWER_8_5dBm); },
                ARDUINO_EVENT_WIFI_STA_START);
@@ -719,12 +760,19 @@ void setup() {
   }
 
   xTaskCreate(nettverkOppgave, "nettverk", 16384, nullptr, 1, nullptr);
+#endif
 }
 
 void loop() {
+#ifndef KNAPPETEST
   passPaaWifi();
+#endif
   lesKnapper();
+#ifndef KNAPPETEST
   sjekkBootKnapp();
+#else
+  loggPinner();
+#endif
   tomVentende();
   hjerteslag();
   sjekkAutoAv();

@@ -37,20 +37,20 @@ En boks med fire knapper for timeføring. Trykk på en knapp for å starte tiden
 ## 2. Kobling
 
 ```
-            ESP32-C3 SuperMini
-           ┌──────────────────┐
-Knapp 1 ───┤ GPIO 0    GPIO 5 ├─── 220Ω ──▶|── GND   LED 1
-Knapp 2 ───┤ GPIO 1    GPIO 6 ├─── 220Ω ──▶|── GND   LED 2
-Knapp 3 ───┤ GPIO 3    GPIO 7 ├─── 220Ω ──▶|── GND   LED 3
-Knapp 4 ───┤ GPIO 4   GPIO 10 ├─── 220Ω ──▶|── GND   LED 4
-           │ GND              │
-           └──────────────────┘
+                    ESP32-C3 SuperMini
+                   ┌───────────────────┐
+Knapp 1 (blå)   ───┤ GPIO 0   GPIO 21 ├─── 220Ω ──▶|── GND   LED 1 (blå)
+Knapp 2 (rød)   ───┤ GPIO 4    GPIO 7 ├─── 220Ω ──▶|── GND   LED 2 (rød)
+Knapp 3 (gul)   ───┤ GPIO 3   GPIO 10 ├─── 220Ω ──▶|── GND   LED 3 (gul)
+Knapp 4 (grønn) ───┤ GPIO 2    GPIO 5 ├─── 220Ω ──▶|── GND   LED 4 (grønn)
+                   │ GND               │
+                   └───────────────────┘
 Andre bein på alle knapper ── GND
 ```
 
 - Hver knapp kobles mellom sin GPIO og GND. Det er ingen ekstra motstand, fordi ESP-en har intern pull-up.
 - LED: det **lange** beinet (+) kobles mot motstanden, og det korte (−) til GND.
-- Ikke bruk GPIO 2, 8 eller 9. Vil du bruke andre pinner, endrer du `firmware/Registreringsbryter/innstillinger.h`.
+- Ikke bruk GPIO 8 eller 9. GPIO 2 går fint til en knapp, men den må ikke holdes inne når kortet starter. Vil du bruke andre pinner, endrer du `firmware/Registreringsbryter/innstillinger.h`.
 
 ## 3. GitHub: data-repo og token
 
@@ -104,18 +104,19 @@ pio device monitor
 
 - **Strømbrudd:** Knapper som var på blir stoppet ved siste livstegn, som lagres hvert 2. minutt. Etter oppstart er alle knappene av.
 - **Auto-av:** Alle knapper skrus av på klokkeslettet i `autoAv`, f.eks. 20:00. Det er nyttig når du glemmer å skru av før du går hjem.
-- **BOOT-knappen** på kortet, hvis du når den:
-  - Hold 3 s (alle LED-er lyser) og slipp: oppsettmodus, f.eks. for å bytte WiFi eller token.
+- **BOOT-knappen** på kortet, eller **blå + rød (knapp 1 og 2) holdt inne mens du setter i strømmen** (når kortet er bygget inn):
+  - Hold 3 s (alle LED-er lyser) og slipp: oppsettmodus, f.eks. for å bytte WiFi eller token. Felt du lar stå tomme beholder gammel verdi.
   - Hold 10 s (LED-ene blinker raskt) og slipp: sletter alle innstillinger.
+- **Nytt sted:** Finner boksen ikke det lagrede WiFi-nettet innen 60 s etter oppstart, åpner oppsettmodus seg av seg selv.
 
 ## 7. Nettsiden
 
 `web/index.html` er én fil uten avhengigheter.
 
+- **På nett:** <https://vegardtha.github.io/registreringsbryter/>. Siden publiseres automatisk fra `web/` når den endres (`.github/workflows/pages.yml`). Siden inneholder ingen data, så repoet med koden kan være offentlig. Dataene hentes fra det private data-repoet med tokenet ditt.
 - **Lokalt:** dobbeltklikk på fila. Den åpnes i nettleseren og fungerer derfra.
-- **GitHub Pages:** legg fila i et repo og skru på Pages. Pages fra et privat repo krever et betalt GitHub-abonnement. Siden inneholder ingen data, så den kan gjerne ligge i et offentlig repo. Dataene hentes fra det private repoet med tokenet ditt.
 
-Første gang trykker du **⚙ Innstillinger** og legger inn bruker, repo og token. Det kan være samme token som boksen bruker. Tokenet lagres bare i nettleseren din.
+Første gang trykker du **⚙ Innstillinger** og legger inn bruker, repo og token. Det kan være samme token som boksen bruker. Tokenet lagres bare i nettleseren din. Flere kan bruke samme nettside: hver person legger inn sitt eget brukernavn, sitt eget private data-repo og sitt eget token, og ser bare sine egne data.
 
 Fra nettsiden kan du:
 - se hvilke knapper som er på nå
