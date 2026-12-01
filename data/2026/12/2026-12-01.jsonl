@@ -8,3 +8,11 @@
 {"tid":"2026-12-01T12:36:31Z","knapp":1,"hendelse":"stopp","kilde":"strombrudd"}
 {"tid":"2026-12-01T12:36:31Z","knapp":2,"hendelse":"stopp","kilde":"strombrudd"}
 {"tid":"2026-12-01T12:36:31Z","knapp":3,"hendelse":"stopp","kilde":"strombrudd"}
+{"tid":"2026-12-01T12:37:12Z","knapp":1,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T12:37:12Z","knapp":1,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T12:37:13Z","knapp":2,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T12:37:14Z","knapp":2,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T12:37:15Z","knapp":3,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T12:37:15Z","knapp":3,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T12:37:16Z","knapp":4,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T12:37:16Z","knapp":4,"hendelse":"stopp","kilde":"knapp"}
