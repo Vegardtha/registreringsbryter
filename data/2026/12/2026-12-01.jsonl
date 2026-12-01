@@ -26,3 +26,8 @@
 {"tid":"2026-12-01T12:50:30Z","knapp":4,"hendelse":"stopp","kilde":"knapp"}
 {"tid":"2026-12-01T13:42:54Z","knapp":1,"hendelse":"start","kilde":"knapp"}
 {"tid":"2026-12-01T13:42:54Z","knapp":1,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T13:43:01Z","knapp":1,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T13:43:02Z","knapp":1,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T13:43:04Z","knapp":1,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T13:43:06Z","knapp":1,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T13:43:07Z","knapp":1,"hendelse":"start","kilde":"knapp"}
