@@ -52,3 +52,7 @@
 {"tid":"2026-12-01T13:44:18Z","knapp":3,"hendelse":"stopp","kilde":"knapp"}
 {"tid":"2026-12-01T13:44:18Z","knapp":3,"hendelse":"start","kilde":"knapp"}
 {"tid":"2026-12-01T13:44:19Z","knapp":3,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T13:45:00Z","knapp":4,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T13:45:02Z","knapp":4,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T13:45:03Z","knapp":4,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T13:45:05Z","knapp":4,"hendelse":"stopp","kilde":"knapp"}
