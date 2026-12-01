@@ -31,3 +31,6 @@
 {"tid":"2026-12-01T13:43:04Z","knapp":1,"hendelse":"start","kilde":"knapp"}
 {"tid":"2026-12-01T13:43:06Z","knapp":1,"hendelse":"stopp","kilde":"knapp"}
 {"tid":"2026-12-01T13:43:07Z","knapp":1,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T13:43:17Z","knapp":1,"hendelse":"stopp","kilde":"knapp"}
+{"tid":"2026-12-01T13:43:18Z","knapp":1,"hendelse":"start","kilde":"knapp"}
+{"tid":"2026-12-01T13:43:18Z","knapp":1,"hendelse":"stopp","kilde":"knapp"}
